@@ -12,21 +12,24 @@ Technical map of the project: architecture, components, integrations, environmen
 
 ## Architecture
 
-- 2026-12-08: проект «Расписание» только начат; архитектура не утверждена. Замысел: разбор файлов колледжа чистыми функциями (TypeScript), экран расписания в браузере или внутри Telegram, серверная часть следит за страницей колледжа и рассылает уведомления. См. [[40_Decisions/2026-12-08_Schedule_App]].
+- 2026-12-08: «Расписание» состоит из трёх частей. Серверная функция в Supabase каждые 10 минут (6:00–22:50 по Минску) читает страницу колледжа, разбирает файлы и хранит результат в Postgres; она же отвечает боту и отдаёт данные приложению. Приложение — статическая страница на GitHub Pages, открывается внутри Telegram и считает расписание дня у себя, теми же функциями, что и сервер. Бот в Telegram — команды и рассылка о новых заменах.
+- Решение и разбор форматов файлов: [[40_Decisions/2026-12-08_Schedule_App]].
 
 ## Main components
 
-- Пока нет кода.
+- TypeScript 7, Vite 8, Vitest 5, esbuild (сборка серверной части), fflate (zip). Без UI-фреймворка.
+- Playwright с Chromium из окружения — снимки приложения.
 
 ## Integrations
 
-- Страница колледжа http://www.bobruisk.belstu.by/students/schedule-substitutions и файлы под `/uploads/schedule/` (xlsx, docx).
-- Telegram Bot API — в планах, для уведомлений.
+- Страница колледжа http://www.bobruisk.belstu.by/students/schedule-substitutions и файлы под `/uploads/schedule/`.
+- Supabase: проект `raspisanie` (id `uqgmrekwgafdmcnknqlr`, регион eu-west-1) в отдельном аккаунте Дениса; функция `sched`, таблицы `sched_kv`, `sched_users`, задание pg_cron `sched-tick` (вызывает функцию через pg_net).
+- Telegram Bot API: бот создан Денисом, токен — в секретах функции.
 
 ## Environments
 
 - Облако Claude: сборка и проверки.
-- Размещение серверной части не выбрано.
+- Прод: функция `https://uqgmrekwgafdmcnknqlr.supabase.co/functions/v1/sched/…`, приложение — GitHub Pages репозитория `Ludosiellll/RobloxGame`.
 
 ## Tools
 

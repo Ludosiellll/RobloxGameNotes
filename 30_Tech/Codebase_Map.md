@@ -16,15 +16,25 @@ Map of repositories, modules, entry points, commands and gotchas. This is the im
 | Repository | Purpose | Location | Key commands |
 | --- | --- | --- | --- |
 | This workspace | Project context and AI OS | `D:\robloxgame` | `tools/check_agent_health.ps1`, `tools/check_ai_os_readiness.ps1`, `tools/sync_mgimind.ps1` |
-| Расписание | Приложение и бот с расписанием и заменами колледжа (кода пока нет) | GitHub `Ludosiellll/RobloxGame`, ветка `main` | — |
+| Расписание | Приложение в Telegram и бот с расписанием и заменами колледжа | GitHub `Ludosiellll/RobloxGame`, ветка `main` | `npm test`, `npm run build`, `node scripts/shots.mjs` |
 
 ## Structure of the product repo
 
-Проверено на коммите `2f16835` (2026-12-08): в ветке только `README.md`, `CLAUDE.md`, `.gitignore`. Прежний проект «Макет» удалён, его код — в истории git до `d159ed3`.
+Проверено 2026-12-08 (первая рабочая версия «Расписания»).
+
+- `src/core/` — чистая логика под тестами: `xml.ts`, `docx.ts`, `xlsx.ts` (значения, объединения, цвет заливки; zip через fflate), `text.ts` (латинские буквы в русских словах, сравнение групп), `dates.ts` (минское время, верхняя/нижняя неделя от опорной даты), `timetable.ts` (лист Excel → расписание групп), `subs.ts` (таблица Word → замены и объявления), `site.ts` (страница колледжа → ссылки на файлы), `day.ts` (`dayView`: расписание дня с наложенными заменами).
+- `src/server/` — `render.ts` (тексты бота), `watch.ts` (что изменилось с прошлой проверки), `index.ts` (функция Supabase: `GET …/data`, `POST …/tg`, `POST …/tick`). Собирается в один файл `supabase/functions/sched/index.ts` (`scripts/bundle-server.mjs`).
+- `src/app/` — приложение для Telegram (вариант А): день с блоком «сейчас», неделя, замены, звонки, выбор группы. Время можно подменить в адресе: `?now=2026-12-08T10:20`, группу — `?g=`, дату — `?d=`.
+- `supabase/migrations/` — таблицы `sched_kv` (состояние), `sched_users` (подписчики) и задание pg_cron `sched-tick`.
+- `tests/fixtures/` — настоящие файлы колледжа от 2026-12-08 (страница, xlsx, docx).
+- `.github/workflows/pages.yml` — тесты, сборка и выкладка приложения на GitHub Pages.
 
 ## Commands
 
-- Пока нет.
+- `npm test` (21 тест), `npm run build` (типы, приложение в `dist/`, серверная часть в `supabase/functions/sched/`).
+- `node scripts/shots.mjs <data.json> <папка>` — снимки собранного приложения в Chromium; данные сервера подменяются сохранённым ответом `…/data`.
+- Выкладка серверной части: `POST https://api.supabase.com/v1/projects/uqgmrekwgafdmcnknqlr/functions/deploy?slug=sched` (multipart: `metadata` с `verify_jwt:false` и файл `index.ts`). SQL: `POST …/database/query`. Токен Supabase подставляет прокси среды (сохранён Денисом через защищённую форму для `api.supabase.com`), в командах его нет.
+- Проверить бота без Telegram: `POST …/functions/v1/sched/tg` с заголовком `x-telegram-bot-api-secret-token` и поддельным сообщением, затем посмотреть `sched_users`.
 
 ## Gotchas / known failure modes
 
@@ -34,6 +44,12 @@ Map of repositories, modules, entry points, commands and gotchas. This is the im
 - 2026-11-22: независимая проверка кода отдельным агентом после крупной порции работы каждый раз находила настоящие ошибки, которых не ловили тесты; после переделки раскладки отдельно проверять телефон, клавиши и малые окна.
 - 2026-12-08: сайт колледжа открывается по `http://`, из облака Claude доступен. Разбор форматов его файлов — в [[40_Decisions/2026-12-08_Schedule_App]].
 - 2026-12-08: создание нового проекта Supabase из сеанса Claude блокируется защитой; использовать можно только то, что разрешит Денис.
+- 2026-12-08: Supabase не отдаёт HTML из функций и хранилища (приходит как текст), поэтому приложение лежит на GitHub Pages, а функция отдаёт только данные.
+- 2026-12-08: GitHub Pages нельзя включить из сборки (`Resource not accessible by integration`): Денис включает их один раз в настройках репозитория (Settings → Pages → Source: GitHub Actions).
+- 2026-12-08: в новых проектах Supabase таблицы, созданные через SQL, не выдают права роли `service_role` сами: нужен `grant select, insert, update, delete … to service_role`, иначе функция получает 403.
+- 2026-12-08: Telegram принимает токен в адресе запроса, поэтому подставить его через прокси среды нельзя; токен бота лежит в секретах функции Supabase (`TELEGRAM_BOT_TOKEN`), Денис ввёл его сам. Адрес для сообщений бот регистрирует сам при первой проверке сайта.
+- 2026-12-08: в ячейках Excel слова бывают перенесены по слогам («Общество- ведение») — `squash` склеивает.
+- 2026-12-08: сверка двух файлов как тест: у каждой строки замен преподаватель из «кого заменяет» должен стоять в расписании на эту пару. Тест ловит ошибки разбора обоих форматов сразу.
 - Capture verified bug patterns here after each diagnosis (see [[70_Resources/Procedure_Bug_Diagnosis_Loop]]).
 
 ## AI OS tools (this workspace)
