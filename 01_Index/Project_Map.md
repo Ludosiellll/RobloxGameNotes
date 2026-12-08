@@ -23,8 +23,7 @@ The project map links goal, people, domain, technology, decisions and tasks. Add
 - [[30_Tech/Tech_Map]]
 - [[30_Tech/Codebase_Map]]
 - [[40_Decisions/Decision_Log]]
-- [[40_Decisions/2026-11-22_Maket_3D_Design_App]] — что строим и почему так
-- [[40_Decisions/2026-11-22_Maket_Windows_Program]] — как устроена и выпускается программа для Windows
+- [[40_Decisions/2026-12-08_Schedule_App]] — что строим, как устроены файлы колледжа, какой выбран вид
 - [[50_Meetings/Meeting_Log]]
 - [[60_Tasks/Task_Log]]
 - [[60_Tasks/System_Proposals]]
