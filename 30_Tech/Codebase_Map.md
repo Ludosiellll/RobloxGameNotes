@@ -23,7 +23,7 @@ Map of repositories, modules, entry points, commands and gotchas. This is the im
 Проверено 2026-12-08 (первая рабочая версия «Расписания»).
 
 - `src/core/` — чистая логика под тестами: `xml.ts`, `docx.ts`, `xlsx.ts` (значения, объединения, цвет заливки; zip через fflate), `text.ts` (латинские буквы в русских словах, сравнение групп), `dates.ts` (минское время, верхняя/нижняя неделя от опорной даты), `timetable.ts` (лист Excel → расписание групп), `subs.ts` (таблица Word → замены и объявления), `site.ts` (страница колледжа → ссылки на файлы), `day.ts` (`dayView`: расписание дня с наложенными заменами).
-- `src/server/` — `render.ts` (тексты бота), `watch.ts` (что изменилось с прошлой проверки), `index.ts` (функция Supabase: `GET …/data`, `POST …/tg`, `POST …/tick`). Собирается в один файл `supabase/functions/sched/index.ts` (`scripts/bundle-server.mjs`).
+- `src/server/` — `render.ts` (тексты бота), `watch.ts` (что изменилось с прошлой проверки), `initdata.ts` (проверка подписи данных входа Telegram), `index.ts` (функция Supabase: `GET …/data`, `POST …/me`, `POST …/tg`, `POST …/tick`). Собирается в один файл `supabase/functions/sched/index.ts` (`scripts/bundle-server.mjs`).
 - `src/app/` — приложение для Telegram (вариант А): день с блоком «сейчас», неделя, замены, звонки, выбор группы. Время можно подменить в адресе: `?now=2026-12-08T10:20`, группу — `?g=`, дату — `?d=`.
 - `supabase/migrations/` — таблицы `sched_kv` (состояние), `sched_users` (подписчики) и задание pg_cron `sched-tick`.
 - `tests/fixtures/` — настоящие файлы колледжа от 2026-12-08 (страница, xlsx, docx).
@@ -31,7 +31,7 @@ Map of repositories, modules, entry points, commands and gotchas. This is the im
 
 ## Commands
 
-- `npm test` (33 теста), `npm run build` (типы, приложение в `dist/`, серверная часть в `supabase/functions/sched/`).
+- `npm test` (35 тестов), `npm run build` (типы, приложение в `dist/`, серверная часть в `supabase/functions/sched/`).
 - `node scripts/shots.mjs <data.json> <папка>` — снимки собранного приложения в Chromium; данные сервера подменяются сохранённым ответом `…/data`.
 - Выкладка серверной части: `POST https://api.supabase.com/v1/projects/uqgmrekwgafdmcnknqlr/functions/deploy?slug=sched` (multipart: `metadata` с `verify_jwt:false` и файл `index.ts`). SQL: `POST …/database/query`. Токен Supabase подставляет прокси среды (сохранён Денисом через защищённую форму для `api.supabase.com`), в командах его нет.
 - Проверить бота без Telegram: `POST …/functions/v1/sched/tg` с заголовком `x-telegram-bot-api-secret-token` и поддельным сообщением, затем посмотреть `sched_users`.
