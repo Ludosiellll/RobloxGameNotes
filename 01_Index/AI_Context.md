@@ -23,7 +23,7 @@ This note is the main entry point for Claude, Codex, Cursor and other assistants
 
 Keep this list short (10-20 dated bullets max). Newest facts on top of their topic; prune superseded lines during weekly maintenance.
 
-- 2026-12-23: текущее направление — игра в Roblox вокруг персонажей Дениса, концепция на выборе: [[20_Domain/Game_Concepts_2026-12]], рынок: [[20_Domain/Roblox_Market_2026-12]].
+- 2026-12-23: текущее направление — игра в Roblox вокруг персонажей Дениса, «Ограбь монстра»: [[40_Decisions/2026-12-23_Rob_The_Monster]], рынок: [[20_Domain/Roblox_Market_2026-12]].
 - 2026-12-08: Project: «Расписание» — приложение и бот с расписанием и заменами Бобруйского филиала БГТУ (источник — страница колледжа с файлами xlsx и docx). Решение и разбор форматов: [[40_Decisions/2026-12-08_Schedule_App]]. Код — в `Ludosiellll/RobloxGame` (пока пусто).
 - 2026-12-08: прежний проект «Макет» удалён по просьбе Дениса: код убран из ветки `main` (остался в истории git до коммита `d159ed3`), страница-артефакт удалена, заметки о нём убраны.
 - User: Денис operates the AI agents in this workspace; working preferences: [[01_Index/User_Working_Profile]].
