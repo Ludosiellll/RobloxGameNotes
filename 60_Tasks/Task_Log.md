@@ -12,8 +12,6 @@ Single place for tasks, questions and follow-ups that matter for context. Keep A
 
 ## Active
 
-- [ ] Денис: решить, где размещать серверную часть «Расписания» (Supabase или GitHub Actions).
-- [ ] Claude: разбор файлов колледжа, расписание дня с заменами, экран в стиле варианта А, уведомления (см. [[10_Project/Current_Focus]]).
 - [ ] Fill the four seed notes (Project_Brief, Current_Focus, Tech_Map, People) — see TEMPLATE_SETUP.
 - [ ] Run baseline behavior evals E01/E05/E13 in fresh agent sessions and record results in [[70_Resources/AI_OS_Eval_Run_Log]].
 - [ ] Decide on workspace backup/remote (private git remote or scheduled backup) — a single local copy of the source of truth is a real risk.
@@ -27,6 +25,8 @@ Single place for tasks, questions and follow-ups that matter for context. Keep A
 
 ## Done
 
+- [x] 2026-12-08: «Расписание»: серверная часть в Supabase `raspisanie`, приложение на GitHub Pages, бот с уведомлениями.
+- [x] 2026-12-23: проверка бота на ошибки (две независимые проверки), исправления выложены.
 - [x] YYYY-MM-DD: workspace created from the AI OS template.
 - [x] 2026-11-22: прежние направления закрыты; их заметки и код удалены по просьбе Дениса (история — в git).
 - [x] 2026-12-08: проект «Макет» удалён по просьбе Дениса (код — в истории git, артефакт удалён); начат проект «Расписание», выбран вид А.
