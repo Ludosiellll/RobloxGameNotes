@@ -18,7 +18,7 @@ Single place for tasks, questions and follow-ups that matter for context. Keep A
 - [ ] Run baseline behavior evals E01/E05/E13 in fresh agent sessions and record results in [[70_Resources/AI_OS_Eval_Run_Log]].
 - [ ] Decide on workspace backup/remote (private git remote or scheduled backup) — a single local copy of the source of truth is a real risk.
 
-- [ ] Денис: сказать, приходили ли сообщения бота о заменах на 12, 14, 15, 18, 19, 21 декабря; что значит зелёный цвет у группы ТМ3 в расписании.
+- [ ] Денис: сказать, что значит зелёный цвет у группы ТМ3 в расписании.
 - [ ] Claude: осенью и в январе проверить переносы рабочих дней (`MOVED` в `holidays.ts`).
 
 ## Waiting
