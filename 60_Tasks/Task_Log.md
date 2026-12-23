@@ -16,6 +16,7 @@ Single place for tasks, questions and follow-ups that matter for context. Keep A
 - [ ] Run baseline behavior evals E01/E05/E13 in fresh agent sessions and record results in [[70_Resources/AI_OS_Eval_Run_Log]].
 - [ ] Decide on workspace backup/remote (private git remote or scheduled backup) — a single local copy of the source of truth is a real risk.
 
+- [ ] Денис: выбрать концепцию игры в Roblox ([[20_Domain/Game_Concepts_2026-12]]).
 - [ ] Денис: сказать, что значит зелёный цвет у группы ТМ3 в расписании.
 - [ ] Claude: осенью и в январе проверить переносы рабочих дней (`MOVED` в `holidays.ts`).
 
@@ -25,6 +26,7 @@ Single place for tasks, questions and follow-ups that matter for context. Keep A
 
 ## Done
 
+- [x] 2026-12-23: изучен рынок Roblox, предложены три концепции игры.
 - [x] 2026-12-08: «Расписание»: серверная часть в Supabase `raspisanie`, приложение на GitHub Pages, бот с уведомлениями.
 - [x] 2026-12-23: проверка бота на ошибки (несколько независимых проверок, последняя — самих исправлений), исправления выложены.
 - [x] YYYY-MM-DD: workspace created from the AI OS template.
