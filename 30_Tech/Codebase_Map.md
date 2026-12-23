@@ -29,6 +29,8 @@ Map of repositories, modules, entry points, commands and gotchas. This is the im
 - `tests/fixtures/` — настоящие файлы колледжа от 2026-12-08 (страница, xlsx, docx).
 - `.github/workflows/pages.yml` — тесты, сборка и выкладка приложения на GitHub Pages.
 
+Игра «Ограбь монстра» — папка `roblox/` того же репозитория, на паузе с 2026-12-23. Устройство: `roblox/docs/ARCHITECTURE.md`; тесты из `roblox/`: `$ROBLOX_TOOLS/bin/lune run tools/test.luau`, всё вместе `tools/check.sh`. Состояние и продолжение: [[60_Tasks/2026-12-23_Rob_The_Monster_Pause]].
+
 ## Commands
 
 - `npm test` (бот целиком с поддельными сайтом, базой и Telegram — `tests/bot.test.ts`; опечатки, внесённые в настоящие файлы колледжа, — `tests/typos.test.ts`), `npm run build` (типы, приложение в `dist/`, серверная часть в `supabase/functions/sched/`).
