@@ -1,6 +1,6 @@
 ---
 type: decision
-status: accepted
+status: superseded
 updated: 2026-12-23
 tags:
   - decisions
@@ -8,6 +8,9 @@ tags:
 ---
 
 # 2026-12-23 Игра «Ограбь монстра»
+
+> 2026-12-24: брошена по словам Дениса («Забей на эту»). Вместо неё [[40_Decisions/2026-12-24_Prompt_Fight]].
+
 
 ## Context
 

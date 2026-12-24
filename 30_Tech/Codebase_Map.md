@@ -29,7 +29,9 @@ Map of repositories, modules, entry points, commands and gotchas. This is the im
 - `tests/fixtures/` — настоящие файлы колледжа от 2026-12-08 (страница, xlsx, docx).
 - `.github/workflows/pages.yml` — тесты, сборка и выкладка приложения на GitHub Pages.
 
-Игра «Ограбь монстра» — папка `roblox/` того же репозитория, на паузе с 2026-12-23. Устройство: `roblox/docs/ARCHITECTURE.md`; тесты из `roblox/`: `$ROBLOX_TOOLS/bin/lune run tools/test.luau`, всё вместе `tools/check.sh`. Состояние и продолжение: [[60_Tasks/2026-12-23_Rob_The_Monster_Pause]].
+Игра «Ограбь монстра» — папка `roblox/` того же репозитория, брошена 2026-12-24. Устройство: `roblox/docs/ARCHITECTURE.md`; тесты из `roblox/`: `$ROBLOX_TOOLS/bin/lune run tools/test.luau`, всё вместе `tools/check.sh`. Состояние и продолжение: [[60_Tasks/2026-12-23_Rob_The_Monster_Pause]].
+
+Проба «Бой промптов» — папка `prototypes/prompt-fight/`: `core.js` правила без графики, `lexicon.js` словарь, `prompt.js` запрос к модели, `build.js` сборка бойца, `stage.js` стол, `main.js` ход игры. Проверки: `node --test core.test.mjs`; как снимать — в её `README.md`. Сборку приложения «Расписание» она не трогает.
 
 ## Commands
 
